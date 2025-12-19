@@ -1,0 +1,436 @@
+:root{
+  --navy: #0b3656;
+  --navy-2: #07223a;
+  --orange: #ff7a2d;
+  --gray-100: #f5f6f7;
+  --muted: #6b7280;
+  --muted-strong: #324a57;
+  --card-shadow: 0 6px 18px rgba(11,54,86,0.08);
+  --radius: 12px;
+  --max-w: 1100px;
+
+  --bg: linear-gradient(180deg, var(--gray-100) 0%, #ffffff 100%);
+  --page-bg-color: #ffffff;
+  --text-color: #06203a;
+  --card-bg: #ffffff;
+  --header-grad: linear-gradient(90deg, rgba(11,54,86,0.95), rgba(7,34,58,0.95));
+}
+
+/* تم تاریک */
+html[data-theme="dark"]{
+  --bg: linear-gradient(180deg, #061426 0%, #07182a 100%);
+  --page-bg-color: #071426;
+  --text-color: #dbeaf6;
+  --card-bg: #0b2130;
+  --muted: #9fb0c2;
+  --muted-strong: #a6c0d2;
+  --header-grad: linear-gradient(90deg, rgba(2,18,30,0.95), rgba(6,30,44,0.95));
+  --card-shadow: 0 10px 30px rgba(2,18,30,0.45);
+}
+
+/* smooth theme transition */
+*{transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease, box-shadow 200ms ease}
+
+/* base */
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: "Iran Sans", "Vazirmatn", Tahoma, sans-serif;
+  background: var(--bg);
+  color: var(--text-color);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.6;
+  background-color: var(--page-bg-color);
+}
+
+/* Force form controls and interactive elements to use Iran Sans as well */
+input, textarea, select, button, optgroup, option { font-family: "Iran Sans", "Vazirmatn", Tahoma, sans-serif; }
+button, .btn, .btn-ghost { font-family: "Iran Sans", "Vazirmatn", Tahoma, sans-serif; }
+
+/* container */
+.container{max-width:var(--max-w);margin:0 auto;padding:28px}
+
+/* header */
+/* هدر همیشه ثابت در بالای صفحه */
+:root{
+  --header-height: 72px; /* مقدار پیش‌فرض، با اسکریپت در زمان اجرا اصلاح می‌شود */
+}
+
+.site-header{
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 9999;
+
+  background: var(--header-grad);
+  color: #fff;
+
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+
+  box-shadow: 0 6px 18px rgba(2,18,30,0.06);
+  transition: padding 200ms ease, box-shadow 200ms ease, background-color 200ms ease;
+}
+
+/* فضای بالای صفحه برای جلوگیری از پوشانده شدن محتوا توسط هدر */
+body{
+  padding-top: var(--header-height);
+}
+
+/* وقتی اسکرول می‌کنیم هدر کوچک‌تر شود (اختیاری) */
+.site-header.scrolled .header-inner{
+  padding: 8px 0;
+  box-shadow: 0 10px 30px rgba(2,18,30,0.08);
+}
+
+.header-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  transition: padding 200ms ease;
+  padding: 14px 0;
+}
+
+.brand{display:flex;gap:12px;align-items:center}
+.logo{width:56px;height:56px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;background:none}
+.logo-img{width:100%;height:100%;object-fit:contain;display:block}
+.brand-text h1{margin:0;font-size:18px;font-weight:700}
+.tagline{margin:0;font-size:13px;opacity:0.95}
+
+/* nav */
+.main-nav ul{display:flex;gap:12px;align-items:center;list-style:none;margin:0;padding:0}
+.main-nav a{color:rgba(255,255,255,0.95);text-decoration:none;padding:8px 12px;border-radius:8px;font-weight:600}
+.main-nav a:hover{background:rgba(255,255,255,0.06)}
+
+/* theme toggle */
+.theme-toggle{margin-left:12px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.08);color:#fff;padding:8px 10px;border-radius:10px;cursor:pointer;font-size:16px;display:inline-flex;align-items:center;justify-content:center}
+.theme-toggle:focus{outline:2px solid rgba(255,255,255,0.12);outline-offset:2px}
+
+/* hero */
+.hero{padding:48px 0;background:linear-gradient(135deg, rgba(11,54,86,0.05), rgba(255,255,255,0))}
+html[data-theme="dark"] .hero{background:linear-gradient(135deg, rgba(2,18,30,0.25), rgba(7,24,34,0.08))}
+.hero-inner{display:flex;gap:24px;align-items:center;justify-content:space-between}
+.hero-text{max-width:620px}
+.hero-text h2{margin:0 0 12px;font-size:28px;color:var(--navy-2)}
+
+/* روشن‌تر کردن رنگ عنوان در حالت تاریک */
+html[data-theme="dark"] .hero-text h2{
+  color: #bfeafc; /* رنگ روشن برای خوانایی بهتر */
+  text-shadow: 0 1px 2px rgba(2,18,30,0.35);
+}
+
+.hero-text p{margin:0 0 18px;color:var(--muted)}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+.hero-visual{width:320px;height:200px;border-radius:12px;background:linear-gradient(180deg,#fff,#f3f7fb);box-shadow:var(--card-shadow)}
+html[data-theme="dark"] .hero-visual{background:linear-gradient(180deg,#071e2b,#092a36)}
+
+/* grids */
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:12px}
+
+/* cards */
+.card{background:var(--card-bg);border-radius:var(--radius);padding:18px;box-shadow:var(--card-shadow);transition:transform 220ms ease,box-shadow 220ms ease}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(11,54,86,0.08)}
+.card h4{margin:0 0 8px;color:var(--navy-2)}
+.card p{margin:0;color:var(--muted-strong)}
+
+/* product specifics */
+.product .price{margin-top:12px;font-weight:700;color:var(--navy-2)}
+
+/* فروشگاه - محصولات */
+.product .product-media{height:140px;border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#fff,#f6f9fc)}
+.product .product-media img{width:100%;height:100%;object-fit:contain}
+
+/* cta */
+.cta{margin:32px 0;padding:20px;border-radius:12px;background:linear-gradient(90deg, rgba(255,122,45,0.07), rgba(11,54,86,0.02));text-align:center}
+html[data-theme="dark"] .cta{background:linear-gradient(90deg, rgba(255,122,45,0.03), rgba(2,18,30,0.12))}
+.cta-inner{display:flex;flex-direction:column;align-items:center;gap:10px}
+
+/* cart badge */
+.cart-badge{display:inline-block;min-width:20px;padding:2px 6px;border-radius:999px;background:var(--orange);color:#fff;font-weight:700;margin-inline-start:8px;font-size:13px}
+
+/* cart drawer */
+.cart-drawer{
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 360px;
+  max-width: 95%;
+  height: 100%;
+  background: var(--card-bg);
+  box-shadow: -20px 0 40px rgba(2,18,30,0.12);
+  transform: translateX(110%);
+  transition: transform 260ms ease;
+  z-index: 15000;
+  display:flex;
+  flex-direction:column;
+}
+.cart-drawer.open{transform: translateX(0)}
+.cart-header{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid rgba(0,0,0,0.04)}
+.cart-items{padding:12px;overflow-y:auto;flex:1}
+.cart-row{display:flex;gap:10px;align-items:center;padding:10px;border-radius:8px;border:1px solid rgba(0,0,0,0.03);margin-bottom:8px}
+.cart-row img{width:64px;height:64px;object-fit:contain;border-radius:6px}
+.cart-row .meta{flex:1}
+.cart-row .title{font-weight:700;margin-bottom:6px}
+.cart-row .controls{display:flex;align-items:center;gap:8px}
+.cart-row .controls button{padding:4px 8px;border-radius:6px;border:1px solid rgba(0,0,0,0.06);background:transparent;cursor:pointer}
+.cart-row .qty{width:52px;padding:6px;border-radius:6px;border:1px solid rgba(0,0,0,0.06);text-align:center}
+.row-price{font-weight:700}
+
+/* footer */
+.site-footer{padding:22px 0;background:var(--card-bg);border-top:1px solid rgba(0,0,0,0.04)}
+.footer-inner{display:flex;justify-content:space-between;gap:12px;color:var(--muted-strong);font-size:14px}
+
+/* buttons */
+.btn{display:inline-block;padding:10px 16px;border-radius:10px;background:var(--orange);color:#fff;text-decoration:none;font-weight:700;border:none;box-shadow:0 8px 20px rgba(255,122,45,0.12)}
+.btn:hover{transform:translateY(-3px)}
+.btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.12);color:#fff;padding:8px 14px}
+.btn-wide{padding:12px 22px}
+
+/* helpers */
+.muted{color:var(--muted-strong);font-size:13px}
+.visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* Iran Sans - قرار بده فایل‌ها در: assets/fonts/ */
+@font-face{
+  font-family: "Iran Sans";
+  src: url("assets/fonts/iransans-regular.woff2") format("woff2"),
+       url("assets/fonts/iransans-regular.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face{
+  font-family: "Iran Sans";
+  src: url("assets/fonts/iransans-medium.woff2") format("woff2"),
+       url("assets/fonts/iransans-medium.woff") format("woff");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face{
+  font-family: "Iran Sans";
+  src: url("assets/fonts/iransans-bold.woff2") format("woff2"),
+       url("assets/fonts/iransans-bold.woff") format("woff");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* responsive */
+@media (max-width:900px){
+  .services-grid{grid-template-columns:repeat(2,1fr)}
+  .hero-inner{flex-direction:column-reverse;align-items:flex-start}
+  .hero-visual{width:100%;height:180px}
+  .products-grid{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  .main-nav ul{display:none}
+  .header-inner{padding:12px}
+  .brand-text h1{font-size:16px}
+  .hero-text h2{font-size:20px}
+  .container{padding:16px}
+}
+@media (max-width:700px){
+  .cart-drawer{width:100%}
+  .product .product-media{height:120px}
+}
+
+/* جلوگیری از مخفی شدن anchor ها توسط هدر */
+html{ scroll-padding-top: 80px; }
+/* جلوگیری از شکست کلمات وسط خطوط (برای فارسی) */
+body, h1, h2, h3, h4, h5, h6, p, a, li, button {
+  word-break: keep-all;       /* از شکست داخل کلمه جلوگیری می‌کند */
+  overflow-wrap: normal;      /* شکستن فقط در محل فاصله */
+  hyphens: none;
+}
+
+/* عناوین — تا جای ممکن در یک خط بمانند، در صورت نیاز با سه‌نقطه کوتاه شوند */
+.brand-text h1,
+.hero-text h2,
+.card h4 {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* پاراگراف‌ها و توضیحات — از شکست کلمه جلوگیری شود، اما در صورت نیاز جمله‌ها در فضاها بشکنند */
+.card p,
+.hero-text p,
+.tagline,
+.footer-inner p {
+  word-break: keep-all;
+  overflow-wrap: break-word; /* اجازهٔ شکست در فاصله‌ها در صورت نیاز */
+}
+
+/* روی صفحه‌های کوچک اجازهٔ بازگشت خط طبیعی */
+@media (max-width:900px){
+  .brand-text h1,
+  .hero-text h2,
+  .card h4 {
+    white-space: normal;
+    text-overflow: clip;
+  }
+}
+
+/* ثبت‌نام / فرم */
+.signup{margin:40px auto;padding:22px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.6),rgba(250,250,250,0.6));box-shadow:var(--card-shadow)}
+html[data-theme="dark"] .signup{background:linear-gradient(180deg, rgba(8,20,28,0.45), rgba(6,18,26,0.25))}
+
+.signup h3{margin:0 0 8px;color:var(--navy-2)}
+.signup .muted{margin:0 0 14px;color:var(--muted)}
+
+.signup-form{width:100%}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.form-grid label{display:flex;flex-direction:column;font-size:14px;color:var(--text-color)}
+.form-grid label.full{grid-column:1/-1}
+.form-grid label.file input[type="file"]{padding:6px}
+
+.form-grid input[type="text"],
+.form-grid input[type="email"],
+.form-grid input[type="tel"],
+.form-grid select,
+.form-grid textarea{
+  margin-top:8px;padding:10px;border-radius:8px;border:1px solid rgba(6,30,44,0.06);background:var(--card-bg);color:var(--text-color)
+}
+html[data-theme="dark"] .form-grid input,
+html[data-theme="dark"] .form-grid select,
+html[data-theme="dark"] .form-grid textarea{border-color:rgba(255,255,255,0.04)}
+
+.form-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;flex-wrap:wrap}
+.consent{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.btn-primary{background:var(--navy-2);color:#fff;padding:10px 16px;border-radius:10px;border:none;font-weight:700}
+.btn-primary:hover{opacity:0.95;transform:translateY(-2px)}
+
+.success-message{margin-top:12px;padding:10px;border-radius:8px;background:rgba(16,124,64,0.08);color:#0b5533;border:1px solid rgba(16,124,64,0.12)}
+html[data-theme="dark"] .success-message{background:rgba(26,150,110,0.08);color:#aee7d2;border-color:rgba(26,150,110,0.12)}
+
+/* user panel */
+.user-controls{display:flex;align-items:center;gap:10px}
+.user-panel{display:flex;align-items:center;gap:8px}
+.user-name{font-weight:700;color:var(--page-bg-color);background:transparent;padding:6px 8px;border-radius:8px;color:var(--text-color)}
+
+/* cart button already styled with .btn-ghost and .cart-badge */
+
+/* product marquee */
+.product-marquee{padding:12px 0;background:transparent;border-bottom:1px solid rgba(0,0,0,0.04)}
+.marquee-viewport{overflow:hidden;padding:6px 0}
+.marquee-track{display:flex;gap:14px;align-items:center;will-change:transform;animation:none;background:transparent}
+/* کارت با اندازه حقیقی 5cm */
+.product-card{
+  width:5cm;
+  height:5cm;
+  min-width:5cm;
+  min-height:5cm;
+  border-radius:12px;
+  background:var(--card-bg);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:8px;
+  box-shadow: 0 10px 30px rgba(2,18,30,0.06);
+  transform-style:preserve-3d;
+  transition:transform 220ms ease, box-shadow 220ms ease;
+  position:relative; /* needed for glow pseudo */
+  overflow:visible;
+  z-index: 0; /* create local stacking context so pseudo sits behind content but visible outside */
+}
+.product-card img{
+  max-width:100%;
+  max-height:100%;
+  object-fit:contain;
+  display:block;
+  box-sizing:border-box;
+  /* 2mm inner spacing from card edges */
+  padding: 2mm;
+  width: calc(100% - 4mm);
+  height: calc(100% - 4mm);
+}
+
+/* جلوه سه‌بعدی و شناور */
+.product-card:hover{
+  transform: translateY(-6px) translateZ(12px) rotateX(1deg);
+  box-shadow: 0 24px 60px rgba(2,18,30,0.14);
+}
+
+/* subtle orange glow behind the 5x5 product card */
+.product-card::before{
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  /* make the glow larger than the card so it appears outside the frame */
+  width: 120%;
+  height: 120%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, rgba(255,122,45,0.14), rgba(255,122,45,0.06) 40%, transparent 70%);
+  filter: blur(14px);
+  border-radius: 16px;
+  z-index: 0; /* sit behind card content but above page background */
+  pointer-events: none;
+}
+.product-card:hover::before{
+  background: radial-gradient(closest-side, rgba(255,122,45,0.22), rgba(255,122,45,0.10) 40%, transparent 70%);
+  filter: blur(16px);
+}
+
+/* ensure card children (image/text) are above the glow */
+.product-card > *{position:relative;z-index:1}
+
+/* neon orange outline around the card (outside the frame) */
+.product-card::after{
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  inset: auto; /* we'll use transform and size */
+  width: calc(100% + 14px);
+  height: calc(100% + 14px);
+  transform: translate(-50%, -50%);
+  border-radius: 18px;
+  border: 1.5px solid rgba(255,122,45,0.95);
+  box-shadow: 0 6px 18px rgba(255,122,45,0.12), 0 0 30px rgba(255,122,45,0.10);
+  filter: blur(6px);
+  z-index: -1; /* behind the card element but visible outside */
+  pointer-events: none;
+}
+.product-card:hover::after{
+  box-shadow: 0 10px 34px rgba(255,122,45,0.18), 0 0 48px rgba(255,122,45,0.16);
+  filter: blur(8px);
+}
+
+/* حرکت از چپ به راست: نمایش پیوسته با محتوی تکراری (پیوسته، بدون پرش) */
+@keyframes marquee{
+  /* left-to-right: start shifted left (-50%) then move to 0 to appear moving right */
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0%); }
+}
+
+/* کنترل سرعت در حالت کوچک‌تر (کم شدن عرض -> کندتر برای خوانایی) */
+@media (max-width:900px){
+  .product-card{width:4.2cm;height:4.2cm;min-width:4.2cm;min-height:4.2cm}
+}
+@media (max-width:600px){
+  .product-card{width:3.6cm;height:3.6cm;min-width:3.6cm;min-height:3.6cm}
+}
+@media (max-width:900px){
+  .marquee-track{animation-duration:24s}
+  .product-card{width:160px;height:100px}
+  .register-cta-inner{flex-direction:column;align-items:flex-start}
+}
+
+/* Remove neon/glow and outline specifically inside the product marquee */
+.product-marquee .product-card::before,
+.product-marquee .product-card::after{
+  display:none !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+.product-marquee .product-card:hover{
+  transform: translateY(-4px) !important;
+  box-shadow: 0 10px 26px rgba(2,18,30,0.08) !important;
+}

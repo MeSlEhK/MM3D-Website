@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>پرینت سه‌بعدی | FDM و رزینی</title>
+
+  <!-- فونت فارسی -->
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- اتصال CSS (فایل در ریشهٔ پروژه) -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <a href="#" class="logo" aria-label="MM3D">
+          <img id="site-logo" class="logo-img" src="assets/logo.png" alt="لوگو MM3D"
+               onerror="console.error('Logo failed:', this.src); this.src='data:image/svg+xml;utf8,<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 56 56&quot;><rect width=&quot;56&quot; height=&quot;56&quot; rx=&quot;10&quot; fill=&quot;%23ff7a2d&quot;/><text x=&quot;28&quot; y=&quot;34&quot; font-family=&quot;Iran Sans, Vazirmatn, Arial&quot; font-size=&quot;12&quot; fill=&quot;%23fff&quot; text-anchor=&quot;middle&quot;>MM3D</text></svg>';">
+          <span class="visually-hidden">MM3D</span>
+        </a>
+        <div class="brand-text">
+          <h1>پرینت سه‌بعدی صنعتی</h1>
+          <p class="tagline">تولید قطعات سفارشی با پرینترهای FDM و رزینی</p>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="منو اصلی">
+        <ul>
+          <li><a href="#services">خدمات</a></li>
+          <li><a href="#products">نمونه‌ها</a></li>
+          <li><a href="#about">درباره ما</a></li>
+          <li><a class="btn btn-ghost" href="#contact">دریافت مشاوره</a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- پنل کاربری و سبد خرید -->
+      <div class="user-controls" aria-hidden="false">
+        <div id="user-panel" class="user-panel" role="region" aria-label="حساب کاربری">
+          <button id="login-btn" class="btn-ghost">ورود / ثبت‌نام</button>
+          <span id="user-name" class="user-name" hidden></span>
+        </div>
+        <button id="cart-open" class="btn-ghost" aria-label="باز کردن سبد">🛒 <span id="cart-badge" class="cart-badge"></span></button>
+      </div>
+
+      <button id="theme-toggle" class="theme-toggle" aria-label="تغییر حالت روشن/تاریک" aria-pressed="false">🌙</button>
+    </div>
+  </header>
+
+  <!-- ویترین پیوسته محصولات (کارت‌ها 5cm × 5cm، حرکت آرام از چپ به راست) -->
+<section class="product-marquee" aria-hidden="false">
+  <div class="marquee-viewport container">
+    <div class="marquee-track" id="marquee-track" aria-hidden="true">
+      <!-- تصاویر را در assets قرار بده: p1.png .. p10.png -->
+      <div class="product-card"><img src="assets/p1.png" alt="محصول 1"></div>
+      <div class="product-card"><img src="assets/p2.png" alt="محصول 2"></div>
+      <div class="product-card"><img src="assets/p3.png" alt="محصول 3"></div>
+      <div class="product-card"><img src="assets/p4.png" alt="محصول 4"></div>
+      <div class="product-card"><img src="assets/p5.png" alt="محصول 5"></div>
+      <div class="product-card"><img src="assets/p6.png" alt="محصول 6"></div>
+      <div class="product-card"><img src="assets/p7.png" alt="محصول 7"></div>
+      <div class="product-card"><img src="assets/p8.png" alt="محصول 8"></div>
+      <div class="product-card"><img src="assets/p9.png" alt="محصول 9"></div>
+      <div class="product-card"><img src="assets/p10.png" alt="محصول 10"></div>
+    </div>
+  </div>
+</section>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <h2>تولید و فروش قطعات پرینتر سه‌بعدی</h2>
+          <p>نمونه‌سازی سریع، قطعات مقاوم و قطعات ظریف با رزولوشن بالا.<br>از طراحی تا تحویل همراه شما هستیم.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#contact">ثبت سفارش</a>
+            <a class="btn btn-ghost" href="#services">خدمات ما</a>
+          </div>
+        </div>
+        <div class="hero-visual" role="img" aria-label="نمونه قطعات"></div>
+      </div>
+    </section>
+
+    <section id="about" class="intro container">
+      <h3>درباره ما</h3>
+      <p>طراحی و تولید قطعات دقیق با استفاده از پرینترهای سه‌بعدی FDM و رزینی، مناسب نمونه‌سازی، قطعات صنعتی و کارهای دقیق.</p>
+    </section>
+
+    <section id="services" class="container">
+      <h3>خدمات ما</h3>
+      <div class="services-grid">
+        <article class="card">
+          <h4>پرینت FDM</h4>
+          <p>مقاوم، اقتصادی و مناسب قطعات صنعتی — مواد مختلف و پس‌پرداخت‌های مکانیکی.</p>
+        </article>
+
+        <article class="card">
+          <h4>پرینت رزینی</h4>
+          <p>دقت بالا برای قطعات ظریف، سطوح صاف و جزئیات دقیق برای نمونه‌های حرفه‌ای.</p>
+        </article>
+
+        <article class="card">
+          <h4>طراحی سه‌بعدی</h4>
+          <p>مدل‌سازی، اصلاح مهندسی و آماده‌سازی فایل STL برای چاپ بهینه.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- پیام ثبت‌نام دوستانه (باقی می‌ماند) -->
+    <section class="container register-cta">
+      <div class="register-cta-inner">
+        <h3>برای ثبت سفارش به‌راحتی ثبت نام کنید</h3>
+        <p class="muted">ما در کنارتان هستیم — ثبت نام کنید تا بتوانید سفارش ارسال کنید، فایل آپلود کنید و وضعیت سفارش را پیگیری کنید.</p>
+        <div class="register-actions">
+          <button id="quick-register" class="btn">ثبت نام سریع</button>
+          <button id="learn-more" class="btn btn-ghost">اطلاعات بیشتر</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cart drawer و سایر المان‌های مربوط به خرید دست نخورده باقی می‌مانند -->
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© MM3D — همه حقوق محفوظ است</p>
+      <p class="muted">آدرس، تماس و شبکه‌های اجتماعی را اینجا قرار دهید</p>
+    </div>
+  </footer>
+
+  <script>
+  (function(){
+    const toggle = document.getElementById('theme-toggle');
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const saved = localStorage.getItem('mm3d-theme') || (prefersDark ? 'dark' : 'light');
+
+    function applyTheme(t){
+      document.documentElement.setAttribute('data-theme', t);
+      toggle.textContent = t === 'dark' ? '☀️' : '🌙';
+      toggle.setAttribute('aria-pressed', t === 'dark');
+      localStorage.setItem('mm3d-theme', t);
+    }
+
+    applyTheme(saved);
+
+    toggle.addEventListener('click', () => {
+      const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      applyTheme(cur === 'dark' ? 'light' : 'dark');
+    });
+
+    // امن: بررسی وجود فایل لوگوی تاریک قبل از ست کردن آن
+    const logoImg = document.getElementById('site-logo');
+    const lightLogo = 'assets/logo.png';
+    const darkLogo = 'assets/logo-dark.png';
+
+    function fileExists(url, cb){
+      const img = new Image();
+      img.onload = () => cb(true);
+      img.onerror = () => cb(false);
+      img.src = url;
+    }
+
+    function setLogoForTheme(){
+      if(!logoImg) return;
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if(isDark){
+        fileExists(darkLogo, exists => {
+          logoImg.src = exists ? darkLogo : lightLogo;
+        });
+      } else {
+        logoImg.src = lightLogo;
+      }
+    }
+
+    setLogoForTheme();
+    const obs = new MutationObserver(setLogoForTheme);
+    obs.observe(document.documentElement, { attributes: true });
+  })();
+  </script>
+
+  <script>
+  (function(){
+    const header = document.querySelector('.site-header');
+    if(!header) return;
+    const threshold = 20;
+    function onScroll(){
+      if(window.scrollY > threshold) header.classList.add('scrolled');
+      else header.classList.remove('scrolled');
+    }
+    document.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  })();
+  </script>
+
+  <script>
+  (function(){
+    const form = document.getElementById('signup-form');
+    const success = document.getElementById('signup-success');
+
+    function showSuccess(){
+      success.hidden = false;
+      setTimeout(()=> success.hidden = true, 6000);
+    }
+
+    function storeSubmission(data){
+      try {
+        const key = 'mm3d-signups';
+        const arr = JSON.parse(localStorage.getItem(key) || '[]');
+        arr.push(Object.assign({ts: Date.now()}, data));
+        localStorage.setItem(key, JSON.stringify(arr));
+      } catch(e){ console.error('store signup', e); }
+    }
+
+    if(!form) return;
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      const f = new FormData(form);
+      // اعتبارسنجی ساده
+      if(!f.get('name') || !f.get('email') || !f.get('phone') || !f.get('service') || !f.get('consent')){
+        alert('لطفاً موارد ضروری را کامل کنید.');
+        return;
+      }
+      const data = {
+        name: f.get('name'),
+        email: f.get('email'),
+        phone: f.get('phone'),
+        service: f.get('service'),
+        message: f.get('message') || ''
+      };
+      storeSubmission(data);
+      form.reset();
+      showSuccess();
+    }, {passive:false});
+  })();
+  </script>
+
+  <script>
+  (function(){
+    // نمونه‌دادهٔ محصولات — نام فایل تصویر را در assets قرار بده (مثلاً p1.png)
+    const PRODUCTS = [
+      { id: 'p1', title: 'قطعه نمونه A', price: 120000, img: 'assets/p1.png' },
+      { id: 'p2', title: 'قطعه نمونه B', price: 220000, img: 'assets/p2.png' },
+      { id: 'p3', title: 'پرینت رزینی ظریف', price: 450000, img: 'assets/p3.png' }
+    ];
+
+    // helper برای فرمت قیمت
+    const fmt = n => n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',' ) + ' تومان';
+
+    // رندر محصولات (ایمن اگر المان products-grid حذف شده باشد)
+    const productsGrid = document.getElementById('products-grid');
+    function renderProducts(){
+      if(!productsGrid) return; // اگر بخش محصولات پایینی حذف شده است کاری نکن
+      productsGrid.innerHTML = PRODUCTS.map(p => `
+        <article class="card product">
+          <div class="product-media">
+            <img src="${p.img}" alt="${p.title}" onerror="this.src='assets/logo.png'">
+          </div>
+          <h4>${p.title}</h4>
+          <p class="price">${fmt(p.price)}</p>
+          <div class="product-actions">
+            <button class="btn add-to-cart" data-id="${p.id}">افزودن به سبد</button>
+          </div>
+        </article>`
+      ).join('');
+    }
+
+    // سبد در localStorage
+    const KEY = 'mm3d-cart';
+    function getCart(){ return JSON.parse(localStorage.getItem(KEY) || '{}'); }
+    function saveCart(c){ localStorage.setItem(KEY, JSON.stringify(c)); }
+
+    // عملیات سبد
+    function addToCart(id){
+      const cart = getCart();
+      cart[id] = (cart[id] || 0) + 1;
+      saveCart(cart);
+      renderCart();
+      updateCartBadge();
+    }
+    function removeFromCart(id){
+      const cart = getCart();
+      delete cart[id];
+      saveCart(cart);
+      renderCart();
+      updateCartBadge();
+    }
+    function changeQty(id, qty){
+      const cart = getCart();
+      if(qty <= 0) delete cart[id];
+      else cart[id] = qty;
+      saveCart(cart);
+      renderCart();
+      updateCartBadge();
+    }
+
+    // محاسبهٔ مجموع
+    function cartTotal(){
+      const cart = getCart();
+      return Object.keys(cart).reduce((sum,id)=>{
+        const p = PRODUCTS.find(x=>x.id===id);
+        return p ? sum + p.price * cart[id] : sum;
+      }, 0);
+    }
+
+    // رندر سبد
+    const cartItemsEl = document.getElementById('cart-items');
+    const cartTotalEl = document.getElementById('cart-total');
+    function renderCart(){
+      const cart = getCart();
+      const rows = Object.keys(cart).map(id => {
+        const qty = cart[id];
+        const p = PRODUCTS.find(x=>x.id===id) || {};
+        return `
+          <div class="cart-row" data-id="${id}">
+            <img src="${p.img || 'assets/logo.png'}" alt="${p.title}" onerror="this.src='assets/logo.png'">
+            <div class="meta">
+              <div class="title">${p.title || 'نامشخص'}</div>
+              <div class="controls">
+                <button class="qty-decrease">−</button>
+                <input class="qty" type="number" min="1" value="${qty}">
+                <button class="qty-increase">+</button>
+                <button class="remove">حذف</button>
+              </div>
+            </div>
+            <div class="row-price">${fmt((p.price||0) * qty)}</div>
+          </div>`;
+      }).join('');
+      cartItemsEl.innerHTML = rows || '<div class="empty">سبد شما خالی است.</div>';
+      cartTotalEl.textContent = fmt(cartTotal());
+    }
+
+    // badge در هدر
+    function updateCartBadge(){
+      const badge = document.getElementById('cart-badge');
+      const count = Object.values(getCart()).reduce((a,b)=>a+b,0);
+      if(badge) badge.textContent = count || '';
+    }
+
+    // تعاملات رو هندل کن
+    document.addEventListener('click', function(e){
+      if(e.target.matches('.add-to-cart')) addToCart(e.target.dataset.id);
+      if(e.target.matches('#cart-open') || e.target.closest('#cart-open')) openCart();
+      if(e.target.matches('#cart-close')) closeCart();
+      if(e.target.matches('.qty-increase')) {
+        const id = e.target.closest('.cart-row').dataset.id;
+        const input = e.target.closest('.cart-row').querySelector('.qty');
+        changeQty(id, Number(input.value) + 1);
+      }
+      if(e.target.matches('.qty-decrease')) {
+        const id = e.target.closest('.cart-row').dataset.id;
+        const input = e.target.closest('.cart-row').querySelector('.qty');
+        changeQty(id, Math.max(1, Number(input.value) - 1));
+      }
+      if(e.target.matches('.remove')) {
+        const id = e.target.closest('.cart-row').dataset.id;
+        removeFromCart(id);
+      }
+      if(e.target.matches('#checkout-btn')){
+        closeCart();
+        // scroll to signup / checkout section
+        document.getElementById('signup')?.scrollIntoView({behavior:'smooth'});
+      }
+    });
+
+    // number inputs change
+    document.addEventListener('input', function(e){
+      if(e.target.matches('.qty')){
+        const id = e.target.closest('.cart-row').dataset.id;
+        const v = Math.max(1, Number(e.target.value||1));
+        changeQty(id, v);
+      }
+    });
+
+    // cart drawer open/close
+    const cartDrawer = document.getElementById('cart-drawer');
+    function openCart(){ if(cartDrawer){ cartDrawer.setAttribute('aria-hidden','false'); cartDrawer.classList.add('open'); } }
+    function closeCart(){ if(cartDrawer){ cartDrawer.setAttribute('aria-hidden','true'); cartDrawer.classList.remove('open'); } }
+
+    // init
+    renderProducts(); // امن: اگر products-grid حذف شده باشد تابع کاری انجام نمی‌دهد
+    renderCart();
+    updateCartBadge();
+
+    // expose cart open button in header (افزودن یک دکمه در هدر)
+    const headerNav = document.querySelector('.header-inner .main-nav') || document.querySelector('.header-inner');
+    if(headerNav){
+      const btn = document.createElement('button');
+      btn.id = 'cart-open';
+      btn.className = 'btn-ghost';
+      btn.innerHTML = '🛒 <span id="cart-badge" class="cart-badge"></span>';
+      headerNav.appendChild(btn);
+    }
+  })();
+  </script>
+
+  <script>
+  (function(){
+    // user panel (ورود سریع محلی)
+    const loginBtn = document.getElementById('login-btn');
+    const userNameEl = document.getElementById('user-name');
+    function refreshUser(){
+      const name = localStorage.getItem('mm3d-user');
+      if(name){
+        userNameEl.textContent = name;
+        userNameEl.hidden = false;
+        loginBtn.textContent = 'خروج';
+        loginBtn.onclick = () => { localStorage.removeItem('mm3d-user'); refreshUser(); };
+      } else {
+        userNameEl.hidden = true;
+        loginBtn.textContent = 'ورود / ثبت‌نام';
+        loginBtn.onclick = () => {
+          const n = prompt('نام خود را وارد کنید:');
+          if(n) localStorage.setItem('mm3d-user', n.trim());
+          refreshUser();
+        };
+      }
+    }
+    refreshUser();
+
+    // quick register button behavior (در پیام CTA)
+    const quick = document.getElementById('quick-register');
+    if(quick) quick.addEventListener('click', ()=> {
+      document.getElementById('login-btn').click();
+    });
+
+    // به‌روزرسانی نشانگر سبد (اگر قبلاً اسکریپت سبد دارید)
+    function updateBadge(){
+      const badge = document.getElementById('cart-badge');
+      try{
+        const cart = JSON.parse(localStorage.getItem('mm3d-cart')||'{}');
+        const count = Object.values(cart).reduce((a,b)=>a+b,0);
+        if(badge) badge.textContent = count || '';
+      }catch(e){}
+    }
+    updateBadge();
+    window.addEventListener('storage', updateBadge);
+  })();
+  </script>
+
+  <!-- اسکریپت کمکی برای تکمیل تکرار و تنظیم سرعت بدون قطع -->
+<script>
+(function(){
+  const track = document.getElementById('marquee-track');
+  if(!track) return;
+  const viewport = track.closest('.marquee-viewport');
+
+  // اگر تعداد کم است، تکرار تا پر شدن دوبرابر محیط برای روانی
+  function ensureFill(){
+    const minWidth = viewport.clientWidth * 2;
+    // first, duplicate the whole initial set once to create a continuous sequence
+    if(!track.dataset.cloned){
+      const original = Array.from(track.children);
+      original.forEach(n => track.appendChild(n.cloneNode(true)));
+      track.dataset.cloned = '1';
+    }
+    // then, if still not wide enough, keep appending clones of originals
+    let children = Array.from(track.children);
+    let total = track.scrollWidth;
+    let i = 0;
+    while(total < minWidth){
+      const clone = children[i % children.length].cloneNode(true);
+      track.appendChild(clone);
+      total = track.scrollWidth;
+      i++;
+      if(i > 100) break; // safety
+    }
+  }
+
+  // تنظیم مدت انیمیشن بر اساس طول محتوا (طول بیشتر -> حرکت کندتر)
+  function updateSpeed(){
+    const contentWidth = track.scrollWidth;
+    // compute duration proportional to content width, then divide to increase speed
+    const base = Math.max(12, Math.round(contentWidth / 60));
+    // make the animation 5x faster: divide base by 5. Keep a sensible minimum.
+    const duration = Math.max(3, Math.round(base / 5));
+    track.style.animationDuration = duration + 's';
+  }
+
+  // اجرا و واکنش‌پذیری
+  ensureFill();
+  // compute speed and start JS-based continuous loop
+  updateSpeed();
+  let last = performance.now();
+  // content width for one sequence (we duplicated once earlier)
+  const fullWidth = track.scrollWidth;
+  const halfWidth = fullWidth / 2;
+
+  // speed in px per second; we used duration earlier, so compute speed = halfWidth / duration
+  function getSpeed(){
+    const contentWidth = track.scrollWidth;
+    const base = Math.max(12, Math.round(contentWidth / 60));
+    const duration = Math.max(3, Math.round(base / 5)); // keep 5x faster baseline
+    const dur = Math.max(1, duration);
+    return halfWidth / dur; // px per second to traverse halfWidth in 'dur' seconds
+  }
+
+  let speed = getSpeed();
+
+  // set initial offset so first product appears at the right edge of viewport
+  const firstChild = track.querySelector('.product-card');
+  let offset = 0; // px
+  const vpWidth = viewport.clientWidth;
+  if(firstChild){
+    const childLeft = firstChild.offsetLeft;
+    const childW = firstChild.getBoundingClientRect().width;
+    // we want: childLeft + translateX + childW = vpWidth  => translateX = vpWidth - childW - childLeft
+    let desiredOffset = (vpWidth - childW - childLeft);
+    // normalize into [0, halfWidth)
+    desiredOffset = ((desiredOffset % halfWidth) + halfWidth) % halfWidth;
+    offset = desiredOffset;
+  }
+
+  function step(ts){
+    const dt = (ts - last) / 1000;
+    last = ts;
+    // advance offset forward (moving content to the right); wrap when exceeding halfWidth
+    offset += speed * dt;
+    if(offset >= halfWidth) offset -= halfWidth;
+    track.style.transform = `translateX(${offset}px)`;
+    requestAnimationFrame(step);
+  }
+
+  // adjust on resize
+  window.addEventListener('resize', () => { ensureFill(); updateSpeed(); speed = getSpeed(); });
+  requestAnimationFrame(step);
+})();
+</script>
+</body>
+</html>
